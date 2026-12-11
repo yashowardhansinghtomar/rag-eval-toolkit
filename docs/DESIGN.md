@@ -35,11 +35,19 @@ are left out of the averages.
 
 ## 4. Claim-level faithfulness
 
-The answer is split into sentences, citation markers are removed, and
-contentless sentences such as "Yes." are skipped. Faithfulness is the share of
-remaining claims the judge accepts. Claim-level scoring makes the report point
-at the exact sentence that went wrong, which is what someone fixing the system
-needs.
+The answer is split into sentences, citation markers and numbered-list
+markers ("1.", "2)") are removed, and each list item becomes a sentence of its
+own. Contentless sentences such as "Yes." are skipped. So are sentences that
+only refuse or say the context lacks the answer ("Unable to answer based on
+the given passages", "The passages do not mention the price"): they report on
+the context instead of asserting a fact from it, so there is nothing to check
+them against. The rule is narrow on purpose: the phrase has to open the
+sentence, and a sentence that goes on to assert something ("..., but it was
+founded in 1990") stays a claim. An answer that is nothing but a refusal has no
+claims and gets no faithfulness score (`None`), like any answer without
+claims. Faithfulness is the share of remaining claims the judge accepts.
+Claim-level scoring makes the report point at the exact sentence that went
+wrong, which is what someone fixing the system needs.
 
 ## 5. Judges are pluggable, and the default is deliberately simple
 
@@ -98,6 +106,10 @@ the code easy to audit. pytest is the only development dependency.
 ## Known limitations and next steps
 
 - Claim splitting is sentence-based; compound sentences count as one claim.
+- A one- or two-digit number that stands alone between two sentences ("How
+  many moons? 2. Mars has two.") is read as a list marker and dropped.
+- A false "the passages do not say" is not caught: such sentences are skipped,
+  not checked.
 - Answer relevance in the heuristic judge is word overlap with the question; an
   answer that repeats the question scores well. Use an LLM judge for this metric.
 - No context-precision metric for unlabelled passages yet (an LLM judge could

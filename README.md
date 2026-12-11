@@ -12,7 +12,7 @@ fail CI when quality drops.
 - **Honest numbers**: 95% bootstrap intervals on every mean, paired comparisons between runs.
 - **Regression gate**: `ragtk compare --gate ndcg@5 faithfulness` exits 1 when a gated metric drops.
 - **Judge calibration**: measure a judge's agreement with human labels (accuracy, Cohen's kappa) before trusting it.
-- Standard library only. Python 3.10+. 48 tests run offline in under a second.
+- Standard library only. Python 3.10+. 58 tests run offline in under a second.
 
 It works on the *outputs* of a RAG system, so it does not care whether you use
 LangChain, LlamaIndex, a vector database or plain BM25.

@@ -1,6 +1,6 @@
 """ragtk: a small, dependency-free toolkit for evaluating RAG systems."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .compare import Comparison, compare_reports
 from .data import Context, Example, RunRecord, load_dataset, load_run
