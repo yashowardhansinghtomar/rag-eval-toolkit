@@ -1,14 +1,14 @@
 {
   "judge": "heuristic",
   "n": 18,
-  "accuracy": 0.6111111111111112,
-  "kappa": 0.20253164556962028,
-  "unsupported_precision": 0.5714285714285714,
-  "unsupported_recall": 0.5,
+  "accuracy": 0.5555555555555556,
+  "kappa": 0.07692307692307702,
+  "unsupported_precision": 0.5,
+  "unsupported_recall": 0.375,
   "confusion": {
     "both_supported": 7,
-    "both_unsupported": 4,
-    "judge_too_lenient": 4,
+    "both_unsupported": 3,
+    "judge_too_lenient": 5,
     "judge_too_strict": 3
   },
   "disagreements": [
@@ -24,7 +24,7 @@
       "claim": "After you cancel, your notes remain readable but cannot be edited.",
       "human_supported": true,
       "judge_supported": false,
-      "reason": "only 20% of claim terms in context; closest: 'To cancel a subscription, open Settings, choose Billing, and select Cancel plan.'"
+      "reason": "3 content words not in context: edited, readable, remain"
     },
     {
       "id": "c07",
@@ -32,6 +32,13 @@
       "human_supported": false,
       "judge_supported": true,
       "reason": "supported by: 'Sync pauses while a device is offline and resumes once it reconnects.'"
+    },
+    {
+      "id": "c12",
+      "claim": "You can export a notebook as a Word document.",
+      "human_supported": false,
+      "judge_supported": true,
+      "reason": "supported by: 'You can export any notebook as Markdown, PDF, or HTML from the notebook menu.'"
     },
     {
       "id": "c14",
@@ -52,14 +59,14 @@
       "claim": "Paid subscribers get 100 GB of space.",
       "human_supported": true,
       "judge_supported": false,
-      "reason": "only 20% of claim terms in context; closest: 'Pro accounts include 100 gigabytes.'"
+      "reason": "4 content words not in context: gb, paid, space, subscribers"
     },
     {
       "id": "c18",
       "claim": "Owners are able to take away someone's access whenever they like.",
       "human_supported": true,
       "judge_supported": false,
-      "reason": "only 25% of claim terms in context; closest: 'Owners can revoke access at any time from the Share dialog.'"
+      "reason": "3 content words not in context: away, someone, whenever"
     }
   ]
 }

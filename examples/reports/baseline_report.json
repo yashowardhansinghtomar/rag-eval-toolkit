@@ -312,7 +312,7 @@
           "claim": "Support can reset a lost vault password after you verify your email.",
           "supported": false,
           "score": 0.5714285714285714,
-          "reason": "only 57% of claim terms in context; closest: 'Lost vault passwords cannot be recovered by support.'",
+          "reason": "3 content words not in context: email, reset, verify",
           "parse_error": false
         }
       ]
@@ -353,7 +353,7 @@
           "claim": "You can export notebooks as Markdown or Word files.",
           "supported": false,
           "score": 0.2,
-          "reason": "only 20% of claim terms in context; closest: 'Shared notebooks can give people view or edit access.'",
+          "reason": "4 content words not in context: export, files, markdown, word",
           "parse_error": false
         },
         {
@@ -437,7 +437,7 @@
         {
           "claim": "Pro accounts include 100 gigabytes of storage.",
           "supported": true,
-          "score": 0.8333333333333334,
+          "score": 1.0,
           "reason": "supported by: 'Pro accounts include 100 gigabytes.'",
           "parse_error": false
         }

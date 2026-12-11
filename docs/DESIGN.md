@@ -52,14 +52,29 @@ wrong, which is what someone fixing the system needs.
 ## 5. Judges are pluggable, and the default is deliberately simple
 
 The heuristic judge is deterministic and offline, so tests and CI never call a
-paid API. It accepts a claim only when:
+paid API. It asks one question: does the claim say something the context does
+not? Pointers to the source ("Passage 2", "steps 4 and 5") are removed first,
+and framing or filler words that the context does not use ("Based on the given
+passages", "importantly") are not checked. A claim is then rejected when:
 
-1. every number in the claim appears in the context,
-2. at least 60% of its content words appear in one context sentence, and
-3. neither side negates a word the other asserts. Negation scope is approximated
-   as one token before and three after the negation word, so "lost vault
-   passwords cannot be recovered" contradicts "support can recover lost vault
-   passwords", while an unrelated "with no connection" in the same sentence does not.
+1. a number in it appears nowhere in the context;
+2. it adds new content: six or more of its content words appear nowhere in the
+   context, or at least three do and they are 40% or more of the claim;
+3. its words are scattered: under 30% of them appear in the best run of three
+   neighbouring sentences of one passage; or
+4. it makes the same statement as one context sentence with the negation
+   flipped. Negation scope is approximated as one token before and three after
+   the negation word, inside one clause, so "lost vault passwords cannot be
+   recovered" contradicts "support can recover lost vault passwords", while an
+   unrelated "with no connection" in the same sentence does not. "Avoid" and
+   "without" count as negation, so "avoid rinsing" agrees with "do not rinse".
+
+Before 0.2.0 the main rule was "at least 60% of the claim's content words in
+one context sentence". On RAGTruth that flagged 53% of claims where humans
+marked 10%: answers merge sentences, paraphrase, and open with framing words,
+and all of that counted against them. Counting only words the context never
+uses keeps most of the catches and drops most of the false alarms. The cut-offs
+were chosen on RAGTruth's training split and checked on its test split.
 
 Its limits are real and measured (see calibration below): it cannot follow
 paraphrase and it cannot tell who a sentence is about. For real use, plug in an
@@ -75,11 +90,32 @@ An LLM-as-judge number is only as good as its agreement with careful humans.
 kappa, how many of the judge's "unsupported" flags humans agree with, and how
 many truly unsupported claims it caught, plus a table of disagreements.
 
-On the 18 sample labels the heuristic judge agrees 61% of the time (kappa
-0.20). It catches invented numbers ("30 days") and flipped facts ("support can
-recover"), and misses paraphrases ("100 GB of space") and wrong-subject claims
-("Pro accounts include 2 gigabytes"). The sample labels were written to include
-those hard cases on purpose; the point is the workflow, not the number.
+On the 18 sample labels the heuristic judge agrees 56% of the time (kappa
+0.08). It catches invented numbers ("30 days"), flipped facts ("support can
+recover") and made-up details, flags honest paraphrases ("100 GB of space") and
+misses wrong-subject claims ("Pro accounts include 2 gigabytes") and short
+claims with one or two new words ("as a Word document"). The sample labels were
+written to include those hard cases on purpose; the point is the workflow, not
+the number.
+
+On the RAGTruth question-answering set (35,793 claims, human span labels):
+
+| | 0.1.1 | 0.2.0 |
+| --- | --- | --- |
+| Cohen's kappa | 0.148 | 0.425 |
+| Judge flags that humans agree with (precision) | 17.7% | 40.8% |
+| Human-marked claims the judge caught (recall) | 90.9% | 64.0% |
+| F1 on human-marked claims | 0.296 | 0.498 |
+| Share of claims flagged (humans marked 10.4%) | 53.4% | 16.3% |
+| Agreement with humans (flagging nothing scores 89.6%) | 55.1% | 86.6% |
+| Test split (4,829 claims): kappa | 0.097 | 0.360 |
+| Test split: F1 | 0.209 | 0.420 |
+
+Read kappa and F1, not raw agreement: humans marked one claim in ten, so a
+judge that flags nothing agrees 89.6% of the time with kappa 0. The gain costs
+recall, mostly on claims that contradict the passage while reusing its words,
+which a word-level judge cannot see. Nearby cut-offs trade precision against
+recall without moving kappa (0.39 to 0.43) or F1 (0.47 to 0.50) by much.
 
 ## 7. Uncertainty on small eval sets
 

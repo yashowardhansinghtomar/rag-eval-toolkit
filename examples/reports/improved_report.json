@@ -428,7 +428,7 @@
         {
           "claim": "Pro accounts include 100 gigabytes of storage.",
           "supported": true,
-          "score": 0.8333333333333334,
+          "score": 1.0,
           "reason": "supported by: 'Pro accounts include 100 gigabytes.'",
           "parse_error": false
         }

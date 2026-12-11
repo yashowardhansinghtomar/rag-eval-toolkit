@@ -61,14 +61,14 @@
 - Tags: hallucination
 - Retrieved: security#1, security#0, billing#1, sync#0, storage#0
 - Answer: Yes. Support can reset a lost vault password after you verify your email. [security#1]
-- Unsupported claim: "Support can reset a lost vault password after you verify your email." (only 57% of claim terms in context; closest: 'Lost vault passwords cannot be recovered by support.')
+- Unsupported claim: "Support can reset a lost vault password after you verify your email." (3 content words not in context: email, reset, verify)
 
 ### q06: Which formats can I export a notebook to, and how big can attachments be?
 
 - Tags: weak_ranking, retrieval_gap
 - Retrieved: storage#0, sharing#0, offline#0, export#1, billing#1
 - Answer: You can export notebooks as Markdown or Word files. Attachments up to 50 megabytes are included.
-- Unsupported claim: "You can export notebooks as Markdown or Word files." (only 20% of claim terms in context; closest: 'Shared notebooks can give people view or edit access.')
+- Unsupported claim: "You can export notebooks as Markdown or Word files." (4 content words not in context: export, files, markdown, word)
 - Unsupported claim: "Attachments up to 50 megabytes are included." (number(s) 50 not found in context)
 
 ### q07: How many notebooks can a free account share?

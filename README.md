@@ -12,7 +12,7 @@ fail CI when quality drops.
 - **Honest numbers**: 95% bootstrap intervals on every mean, paired comparisons between runs.
 - **Regression gate**: `ragtk compare --gate ndcg@5 faithfulness` exits 1 when a gated metric drops.
 - **Judge calibration**: measure a judge's agreement with human labels (accuracy, Cohen's kappa) before trusting it.
-- Standard library only. Python 3.10+. 58 tests run offline in under a second.
+- Standard library only. Python 3.10+. 70 tests run offline in under a second.
 
 It works on the *outputs* of a RAG system, so it does not care whether you use
 LangChain, LlamaIndex, a vector database or plain BM25.
@@ -99,12 +99,22 @@ quietly inflate scores.
 ## Judge calibration
 
 [examples/reports/calibration_heuristic.md](examples/reports/calibration_heuristic.md)
-scores the built-in heuristic judge against 18 hand-labelled claims. It agrees
-with the labels 61% of the time (kappa 0.20): it reliably catches invented
-numbers and flipped negations, but it misses paraphrases ("100 GB of space") and
-claims that reuse the context's words with the wrong subject ("Pro accounts
-include 2 gigabytes"). That is the reason the judge is pluggable, and the reason
-`calibrate` exists: check any judge against human labels on your own domain first.
+scores the built-in heuristic judge against 18 hand-labelled claims that were
+written to be hard for it. It agrees with those labels 56% of the time (kappa
+0.08): it catches invented numbers, flipped negations and made-up details, but
+it flags honest paraphrases ("100 GB of space") and passes claims that reuse the
+context's words with the wrong subject ("Pro accounts include 2 gigabytes").
+
+On real model answers it does better. Against the human labels of the RAGTruth
+question-answering set (35,793 claims from six LLMs) Cohen's kappa is 0.43:
+humans agree with 41% of its flags and it catches 64% of the claims humans
+marked (F1 0.50). Raw agreement is 87%, which says little here, because humans
+marked only 10% of claims and a judge that flags nothing would agree 90% of the
+time. That is good enough for CI smoke tests and for finding
+answers that add things the passages never said, and not good enough to report
+as a faithfulness score. That is the reason the judge is pluggable, and the
+reason `calibrate` exists: check any judge against human labels on your own
+domain first.
 
 ## Project layout
 

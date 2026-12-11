@@ -27,6 +27,8 @@ REFUSAL_PATTERNS = (
 )
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+# Curly apostrophes are folded to straight ones so "doesn\u2019t" reads as "doesn't".
+_APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"})
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 _CITATION_RE = re.compile(r"\[[^\]]*\]")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
@@ -36,6 +38,7 @@ _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
 _LINE_LIST_MARKER_RE = re.compile(r"(?m)^[ \t]*\(?\d{1,2}[.)][ \t]+")
 _INLINE_LIST_MARKER_RE = re.compile(r"(?<=[.!?:;)])\s+\(?\d{1,2}[.)]\s+(?=[A-Z\"'(])")
 _BREAK = "\u2029"
+_CLAUSE_BREAK_RE = re.compile(r"[,;:()\u2014]|\s-+\s|--")
 
 # Statements that the context lacks the answer ("The passages do not mention
 # ..."). Like refusals, they report on the context instead of asserting a fact
@@ -53,10 +56,43 @@ NO_INFO_PATTERNS = (
 _NON_CLAIM_LEAD_WORDS = 8
 _CONTRAST_RE = re.compile(r"\b(?:but|however|although|though|while|whereas|except|yet)\b", re.I)
 
+# Pointers to the sources ("Passage 2", "(steps 4 and 5)"). They organise an
+# answer; the number in them is not a fact to look for in the context.
+_SOURCE_REF_RE = re.compile(
+    r"\(?\b(?:passages?|sources?|documents?|contexts?|excerpts?|chunks?|steps?)\s*#?\d{1,2}"
+    r"(?:\s*(?:,|and|&|or|-|to|through)\s*(?:(?:passages?|sources?|documents?|steps?)\s*)?#?\d{1,2})*\b\)?",
+    re.I,
+)
+
+# Words that add no fact a context could support: words an answer uses to talk
+# about its sources or organise itself ("Based on the given passages",
+# "Passage 2 states that", "Additionally"), and everyday words that hedge,
+# connect or pad ("important", "typically", "including"). When one of these is
+# missing from the context the heuristic judge ignores it; when the context
+# does use it ("notes" in the docs of a notes app) it counts like any word.
+_SOFT_WORDS = """
+    able according actually additionally all allow allows also although always amount answer
+    article based because best better called carefully certain conclusion consider considered
+    context crucial depend depending depends describe described describes different discuss
+    discussed discusses document documents due eg essential etc even example explain explained
+    explains finally find first follow following follows found furthermore general generally
+    give given gives good help helpful helps hence here hope however ie important include
+    includes including indicate indicated indicates information keep kind kinds known lastly
+    level like look looking made make makes making many mean means mention mentioned mentions
+    might moreover much must necessary need needs never next note noted notes number often one
+    order overall part parts passage passages please possible potential potentially process
+    properly provide provided provides question range really recommend recommended refer refers
+    result results second several simply since source sources specific specifically state
+    stated states step steps still suggest suggested suggests summary sure take takes taking
+    text therefore thing things third though three thus time times two type types typically
+    used uses using usually various vary varies way ways well while worth
+    ask available directly enjoy feel free further glad happy know let luck welcome
+"""
+
 
 def tokenize(text: str) -> list[str]:
     """Lowercase word tokens, keeping simple contractions like ``can't``."""
-    return _TOKEN_RE.findall(text.lower())
+    return _TOKEN_RE.findall(text.lower().translate(_APOSTROPHES))
 
 
 def stem(token: str) -> str:
@@ -76,13 +112,22 @@ def stem(token: str) -> str:
     return token
 
 
+def _content_words(text: str) -> list[str]:
+    """Tokens that carry content: no stopwords, no negation words, no possessive ``'s``."""
+    words = []
+    for tok in tokenize(text):
+        if tok in NEGATIONS:
+            continue
+        if tok.endswith("'s"):  # "the plan's price", "it's": keep the word, drop the ending
+            tok = tok[:-2]
+        if tok and tok not in STOPWORDS:
+            words.append(tok)
+    return words
+
+
 def content_tokens(text: str) -> list[str]:
     """Stemmed tokens with stopwords and negation words removed."""
-    return [
-        stem(tok)
-        for tok in tokenize(text)
-        if tok not in STOPWORDS and tok not in NEGATIONS
-    ]
+    return [stem(tok) for tok in _content_words(text)]
 
 
 def content_set(text: str) -> set[str]:
@@ -98,15 +143,34 @@ def negated_terms(text: str, before: int = 1, after: int = 3) -> set[str]:
 
     English negation mostly scopes forward, so the window takes one token before
     and three after: ``"passwords cannot be recovered"`` -> {"password", "recover"}.
+    The window stops at a comma or other clause break, so in "with the engine
+    not running, disconnect the wire" only "engine" and "running" are negated.
     Used to tell a real contradiction from an unrelated "no" in the same sentence.
     """
-    tokens = tokenize(text)
     terms: set[str] = set()
-    for i, tok in enumerate(tokens):
-        if tok in NEGATIONS:
-            for near in tokens[max(0, i - before) : i + after + 1]:
-                if near not in STOPWORDS and near not in NEGATIONS:
-                    terms.add(stem(near))
+    for clause in _CLAUSE_BREAK_RE.split(text):
+        tokens = tokenize(clause)
+        for i, tok in enumerate(tokens):
+            if tok in NEGATIONS:
+                for near in tokens[max(0, i - before) : i + after + 1]:
+                    if near not in STOPWORDS and near not in NEGATIONS:
+                        terms.add(stem(near))
+    return terms
+
+
+SOFT_TERMS = frozenset(stem(word) for word in _SOFT_WORDS.split())
+
+
+def strip_source_refs(text: str) -> str:
+    """Drop pointers such as ``(Passage 2)`` or ``steps 4 and 5`` from ``text``."""
+    return _SOURCE_REF_RE.sub(" ", text)
+
+
+def claim_terms(claim: str) -> dict[str, str]:
+    """Content words of a claim, source pointers removed, as ``{stem: word}``."""
+    terms: dict[str, str] = {}
+    for word in _content_words(strip_source_refs(claim)):
+        terms.setdefault(stem(word), word)
     return terms
 
 
