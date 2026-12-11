@@ -1,0 +1,240 @@
+{
+  "base": "run_baseline",
+  "new": "run_improved",
+  "gate": [
+    "ndcg@5",
+    "faithfulness"
+  ],
+  "tolerance": 0.02,
+  "passed": true,
+  "failed": [],
+  "deltas": [
+    {
+      "name": "hit@1",
+      "base": 0.8,
+      "new": 0.9,
+      "delta": 0.1,
+      "ci_low": -0.2,
+      "ci_high": 0.5,
+      "wins": 2,
+      "losses": 1,
+      "ties": 7,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "recall@1",
+      "base": 0.65,
+      "new": 0.7,
+      "delta": 0.05,
+      "ci_low": -0.25,
+      "ci_high": 0.35,
+      "wins": 2,
+      "losses": 1,
+      "ties": 7,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "recall@3",
+      "base": 0.9,
+      "new": 1.0,
+      "delta": 0.1,
+      "ci_low": 0.0,
+      "ci_high": 0.3,
+      "wins": 1,
+      "losses": 0,
+      "ties": 9,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "recall@5",
+      "base": 0.95,
+      "new": 1.0,
+      "delta": 0.05,
+      "ci_low": 0.0,
+      "ci_high": 0.15,
+      "wins": 1,
+      "losses": 0,
+      "ties": 9,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "precision@5",
+      "base": 0.26,
+      "new": 0.28,
+      "delta": 0.02,
+      "ci_low": 0.0,
+      "ci_high": 0.06000000000000001,
+      "wins": 1,
+      "losses": 0,
+      "ties": 9,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "ndcg@1",
+      "base": 0.6,
+      "new": 0.9,
+      "delta": 0.3,
+      "ci_low": -0.06666666666666665,
+      "ci_high": 0.6666666666666667,
+      "wins": 5,
+      "losses": 1,
+      "ties": 4,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "ndcg@3",
+      "base": 0.7912873796492937,
+      "new": 0.95,
+      "delta": 0.15871262035070627,
+      "ci_low": -0.04856055503826989,
+      "ci_high": 0.3991044523783197,
+      "wins": 5,
+      "losses": 1,
+      "ties": 4,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "ndcg@5",
+      "base": 0.8031487095923964,
+      "new": 0.95,
+      "delta": 0.14685129040760367,
+      "ci_low": -0.04858052382690087,
+      "ci_high": 0.37538179249211445,
+      "wins": 5,
+      "losses": 1,
+      "ties": 4,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "mrr",
+      "base": 0.875,
+      "new": 0.9333333333333333,
+      "delta": 0.05833333333333333,
+      "ci_low": -0.1416666666666667,
+      "ci_high": 0.3,
+      "wins": 2,
+      "losses": 1,
+      "ties": 7,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "map",
+      "base": 0.8458333333333334,
+      "new": 0.9333333333333333,
+      "delta": 0.0875,
+      "ci_low": -0.13333333333333336,
+      "ci_high": 0.34177083333333325,
+      "wins": 3,
+      "losses": 1,
+      "ties": 6,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "faithfulness",
+      "base": 0.7,
+      "new": 1.0,
+      "delta": 0.3,
+      "ci_low": 0.1,
+      "ci_high": 0.6,
+      "wins": 3,
+      "losses": 0,
+      "ties": 7,
+      "n": 10,
+      "significant": true
+    },
+    {
+      "name": "answer_relevance",
+      "base": 0.62,
+      "new": 0.7,
+      "delta": 0.08,
+      "ci_low": 0.0,
+      "ci_high": 0.22000000000000003,
+      "wins": 2,
+      "losses": 0,
+      "ties": 8,
+      "n": 10,
+      "significant": false
+    },
+    {
+      "name": "answer_f1",
+      "base": 0.6899132730015083,
+      "new": 0.83758325008325,
+      "delta": 0.1476699770817418,
+      "ci_low": 0.026190476190476188,
+      "ci_high": 0.35602622867328715,
+      "wins": 4,
+      "losses": 0,
+      "ties": 6,
+      "n": 10,
+      "significant": true
+    }
+  ],
+  "regressions": [
+    {
+      "id": "q10",
+      "metric": "ndcg@5",
+      "base": 1.0,
+      "new": 0.5
+    }
+  ],
+  "improvements": [
+    {
+      "id": "q02",
+      "metric": "ndcg@5",
+      "base": 0.6309297535714574,
+      "new": 1.0
+    },
+    {
+      "id": "q03",
+      "metric": "ndcg@5",
+      "base": 0.6885288809404666,
+      "new": 1.0
+    },
+    {
+      "id": "q06",
+      "metric": "ndcg@5",
+      "base": 0.11861329943102608,
+      "new": 1.0
+    },
+    {
+      "id": "q07",
+      "metric": "ndcg@5",
+      "base": 0.7967075809905066,
+      "new": 1.0
+    },
+    {
+      "id": "q09",
+      "metric": "ndcg@5",
+      "base": 0.7967075809905066,
+      "new": 1.0
+    },
+    {
+      "id": "q05",
+      "metric": "faithfulness",
+      "base": 0.0,
+      "new": 1.0
+    },
+    {
+      "id": "q06",
+      "metric": "faithfulness",
+      "base": 0.0,
+      "new": 1.0
+    },
+    {
+      "id": "q07",
+      "metric": "faithfulness",
+      "base": 0.0,
+      "new": 1.0
+    }
+  ]
+}

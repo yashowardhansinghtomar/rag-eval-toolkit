@@ -1,0 +1,523 @@
+{
+  "run": "run_improved",
+  "judge": "heuristic",
+  "ks": [
+    1,
+    3,
+    5
+  ],
+  "summary": {
+    "hit@1": {
+      "name": "hit@1",
+      "mean": 0.9,
+      "ci_low": 0.7,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "recall@1": {
+      "name": "recall@1",
+      "mean": 0.7,
+      "ci_low": 0.5,
+      "ci_high": 0.9,
+      "n": 10
+    },
+    "recall@3": {
+      "name": "recall@3",
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "recall@5": {
+      "name": "recall@5",
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "precision@5": {
+      "name": "precision@5",
+      "mean": 0.28,
+      "ci_low": 0.22000000000000003,
+      "ci_high": 0.34,
+      "n": 10
+    },
+    "ndcg@1": {
+      "name": "ndcg@1",
+      "mean": 0.9,
+      "ci_low": 0.7,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "ndcg@3": {
+      "name": "ndcg@3",
+      "mean": 0.95,
+      "ci_low": 0.85,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "ndcg@5": {
+      "name": "ndcg@5",
+      "mean": 0.95,
+      "ci_low": 0.85,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "mrr": {
+      "name": "mrr",
+      "mean": 0.9333333333333333,
+      "ci_low": 0.8,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "map": {
+      "name": "map",
+      "mean": 0.9333333333333333,
+      "ci_low": 0.8,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "faithfulness": {
+      "name": "faithfulness",
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 10
+    },
+    "answer_relevance": {
+      "name": "answer_relevance",
+      "mean": 0.7,
+      "ci_low": 0.58,
+      "ci_high": 0.8202499999999999,
+      "n": 10
+    },
+    "answer_f1": {
+      "name": "answer_f1",
+      "mean": 0.83758325008325,
+      "ci_low": 0.803989552114552,
+      "ci_high": 0.8651555735930735,
+      "n": 10
+    }
+  },
+  "tag_counts": {
+    "retrieval_miss": 0,
+    "weak_ranking": 1,
+    "hallucination": 0,
+    "retrieval_gap": 0,
+    "off_topic": 0
+  },
+  "judge_parse_errors": 0,
+  "warnings": [],
+  "cases": [
+    {
+      "id": "q01",
+      "question": "Can I get a refund on an annual Nimbus Notes plan?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.6,
+        "answer_f1": 0.8750000000000001
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "billing#0",
+        "billing#1",
+        "storage#0",
+        "sharing#1",
+        "export#0"
+      ],
+      "answer": "Yes. Annual plans can be refunded within 14 days of purchase. [billing#0]",
+      "claims": [
+        {
+          "claim": "Annual plans can be refunded within 14 days of purchase.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Annual plans can be refunded within 14 days of purchase.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "How do I cancel my subscription, and what happens to my notes?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5,
+        "answer_f1": 0.8571428571428571
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "billing#1",
+        "billing#0",
+        "storage#0",
+        "sync#0",
+        "security#0"
+      ],
+      "answer": "Open Settings, choose Billing, and select Cancel plan. Your notes stay available in read-only mode after the plan ends. [billing#1]",
+      "claims": [
+        {
+          "claim": "Open Settings, choose Billing, and select Cancel plan.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'To cancel a subscription, open Settings, choose Billing, and select Cancel plan.'",
+          "parse_error": false
+        },
+        {
+          "claim": "Your notes stay available in read-only mode after the plan ends.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Your notes stay available in read-only mode after the plan ends.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "What happens when a note has a sync conflict?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5,
+        "answer_f1": 0.8571428571428571
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "sync#1",
+        "sync#0",
+        "offline#0",
+        "export#1",
+        "billing#1"
+      ],
+      "answer": "Nimbus keeps both versions of the note and labels the newer one with the device name. [sync#1]",
+      "claims": [
+        {
+          "claim": "Nimbus keeps both versions of the note and labels the newer one with the device name.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'If a note has a sync conflict, Nimbus keeps both versions and labels the newer one with...'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "How do I turn on two-step verification?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "answer_f1": 0.7692307692307693
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "security#0",
+        "security#1",
+        "billing#1",
+        "export#1",
+        "sync#0"
+      ],
+      "answer": "Turn on two-step verification under Settings, Security. Nimbus supports authenticator apps and hardware security keys. [security#0]",
+      "claims": [
+        {
+          "claim": "Turn on two-step verification under Settings, Security.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Two-step verification can be turned on under Settings, Security.'",
+          "parse_error": false
+        },
+        {
+          "claim": "Nimbus supports authenticator apps and hardware security keys.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Nimbus supports authenticator apps and hardware security keys.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Can support recover a lost vault password?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "answer_f1": 0.8333333333333333
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "security#1",
+        "security#0",
+        "billing#1",
+        "sync#0",
+        "storage#0"
+      ],
+      "answer": "No. Lost vault passwords cannot be recovered by support. [security#1]",
+      "claims": [
+        {
+          "claim": "Lost vault passwords cannot be recovered by support.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Lost vault passwords cannot be recovered by support.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Which formats can I export a notebook to, and how big can attachments be?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.6,
+        "answer_f1": 0.7272727272727273
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "export#0",
+        "export#1",
+        "storage#0",
+        "sharing#0",
+        "offline#0"
+      ],
+      "answer": "You can export any notebook as Markdown, PDF, or HTML from the notebook menu. Exports include attachments up to 25 megabytes each. [export#0]",
+      "claims": [
+        {
+          "claim": "You can export any notebook as Markdown, PDF, or HTML from the notebook menu.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'You can export any notebook as Markdown, PDF, or HTML from the notebook menu.'",
+          "parse_error": false
+        },
+        {
+          "claim": "Exports include attachments up to 25 megabytes each.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Exports include attachments up to 25 megabytes each.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "How many notebooks can a free account share?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "answer_f1": 0.8333333333333333
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "sharing#1",
+        "sharing#0",
+        "storage#0",
+        "billing#0",
+        "export#0"
+      ],
+      "answer": "Free accounts can share up to 3 notebooks. [sharing#1]",
+      "claims": [
+        {
+          "claim": "Free accounts can share up to 3 notebooks.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Free accounts can share up to 3 notebooks.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "How much storage does a Pro account include?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "answer_f1": 0.8571428571428571
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "storage#0",
+        "billing#0",
+        "sharing#1",
+        "export#0",
+        "sync#0"
+      ],
+      "answer": "Pro accounts include 100 gigabytes of storage. [storage#0]",
+      "claims": [
+        {
+          "claim": "Pro accounts include 100 gigabytes of storage.",
+          "supported": true,
+          "score": 0.8333333333333334,
+          "reason": "supported by: 'Pro accounts include 100 gigabytes.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Can I edit notes offline in the web app?",
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "map": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "answer_f1": 0.9090909090909091
+      },
+      "tags": [],
+      "first_relevant_rank": 1,
+      "retrieved": [
+        "offline#0",
+        "sync#0",
+        "sync#1",
+        "billing#1",
+        "export#1"
+      ],
+      "answer": "No. The web app requires a connection. Offline editing works in the mobile and desktop apps. [offline#0]",
+      "claims": [
+        {
+          "claim": "The web app requires a connection.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'The web app requires a connection.'",
+          "parse_error": false
+        },
+        {
+          "claim": "Offline editing works in the mobile and desktop apps.",
+          "supported": true,
+          "score": 0.8333333333333334,
+          "reason": "supported by: 'Offline mode lets you edit notes with no connection in the mobile and desktop apps.'",
+          "parse_error": false
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "How do I remove someone's access to a shared notebook?",
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.5,
+        "recall@5": 1.0,
+        "ndcg@5": 0.5,
+        "precision@5": 0.2,
+        "mrr": 0.3333333333333333,
+        "map": 0.3333333333333333,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.4,
+        "answer_f1": 0.8571428571428571
+      },
+      "tags": [
+        "weak_ranking"
+      ],
+      "first_relevant_rank": 3,
+      "retrieved": [
+        "sharing#1",
+        "billing#1",
+        "sharing#0",
+        "security#0",
+        "export#1"
+      ],
+      "answer": "Owners can revoke access at any time from the Share dialog. [sharing#0]",
+      "claims": [
+        {
+          "claim": "Owners can revoke access at any time from the Share dialog.",
+          "supported": true,
+          "score": 1.0,
+          "reason": "supported by: 'Owners can revoke access at any time from the Share dialog.'",
+          "parse_error": false
+        }
+      ]
+    }
+  ]
+}

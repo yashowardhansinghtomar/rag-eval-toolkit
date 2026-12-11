@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Validate sample data
+        run: ragtk validate --dataset examples/data/dataset.jsonl --run examples/data/run_baseline.jsonl
+      - name: Regression gate on the sample runs
+        run: >
+          ragtk compare --dataset examples/data/dataset.jsonl
+          --base examples/data/run_baseline.jsonl --new examples/data/run_improved.jsonl
+          --gate ndcg@5 faithfulness --tolerance 0.02 --quiet

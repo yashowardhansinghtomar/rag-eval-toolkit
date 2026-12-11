@@ -1,0 +1,10 @@
+{"id": "q01", "question": "Can I get a refund on an annual Nimbus Notes plan?", "relevance": {"billing#0": 2}, "reference_answer": "Yes. Annual plans can be refunded within 14 days of purchase."}
+{"id": "q02", "question": "How do I cancel my subscription, and what happens to my notes?", "relevance": {"billing#1": 2}, "reference_answer": "Open Settings, choose Billing and select Cancel plan. Your notes stay available in read-only mode."}
+{"id": "q03", "question": "What happens when a note has a sync conflict?", "relevance": {"sync#1": 2, "sync#0": 1}, "reference_answer": "Nimbus keeps both versions and labels the newer one with the device name."}
+{"id": "q04", "question": "How do I turn on two-step verification?", "relevance": {"security#0": 2}, "reference_answer": "Turn it on under Settings, Security. Authenticator apps and hardware security keys are supported."}
+{"id": "q05", "question": "Can support recover a lost vault password?", "relevance": {"security#1": 2}, "reference_answer": "No. Lost vault passwords cannot be recovered by support."}
+{"id": "q06", "question": "Which formats can I export a notebook to, and how big can attachments be?", "relevance": {"export#0": 2, "export#1": 1}, "reference_answer": "Markdown, PDF or HTML, and exports include attachments up to 25 megabytes each."}
+{"id": "q07", "question": "How many notebooks can a free account share?", "relevance": {"sharing#1": 2, "sharing#0": 1}, "reference_answer": "Free accounts can share up to 3 notebooks."}
+{"id": "q08", "question": "How much storage does a Pro account include?", "relevance": {"storage#0": 2}, "reference_answer": "Pro accounts include 100 gigabytes of storage."}
+{"id": "q09", "question": "Can I edit notes offline in the web app?", "relevance": {"offline#0": 2, "sync#0": 1}, "reference_answer": "No. The web app requires a connection; offline editing works in the mobile and desktop apps."}
+{"id": "q10", "question": "How do I remove someone's access to a shared notebook?", "relevance": {"sharing#0": 2}, "reference_answer": "Owners can revoke access at any time from the Share dialog."}

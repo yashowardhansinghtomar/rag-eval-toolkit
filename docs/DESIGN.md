@@ -1,0 +1,106 @@
+# Design notes
+
+A short account of the choices behind ragtk and the trade-offs they carry.
+
+## 1. Score outputs, not pipelines
+
+Most RAG evaluators are tied to one framework. ragtk reads two plain JSONL
+files: a dataset (questions plus relevance labels) and a run (what the system
+retrieved, the passages it handed the generator, and the answer). Any system
+that can log those three things can be scored, and two runs over the same
+dataset can be compared question by question. This is also what makes the
+regression gate possible: the dataset stays fixed while the system changes.
+
+## 2. Retrieval and generation are separate questions
+
+A RAG answer can fail because the retriever never found the evidence, or
+because the generator ignored or contradicted evidence it had. Averaging those
+into one "accuracy" number hides which part to fix. ragtk reports them
+separately and, for each unsupported claim, checks whether a relevant passage
+was among the contexts the generator actually saw:
+
+- relevant passage present -> `hallucination` (fix the prompt or model)
+- relevant passage absent -> `retrieval_gap` (fix retrieval, chunking or k)
+
+The check uses the passages given to the generator, not the full ranked list,
+because a relevant document at rank 4 does not help a generator that sees 3.
+
+## 3. Graded relevance
+
+Binary relevance treats "answers the question" and "related background" the
+same. nDCG with gain `2^grade - 1` rewards putting the grade-2 passage first.
+Binary metrics (recall, precision, MRR, MAP) treat any grade >= 1 as relevant.
+Questions without relevant documents get `None` rather than a misleading 0, and
+are left out of the averages.
+
+## 4. Claim-level faithfulness
+
+The answer is split into sentences, citation markers are removed, and
+contentless sentences such as "Yes." are skipped. Faithfulness is the share of
+remaining claims the judge accepts. Claim-level scoring makes the report point
+at the exact sentence that went wrong, which is what someone fixing the system
+needs.
+
+## 5. Judges are pluggable, and the default is deliberately simple
+
+The heuristic judge is deterministic and offline, so tests and CI never call a
+paid API. It accepts a claim only when:
+
+1. every number in the claim appears in the context,
+2. at least 60% of its content words appear in one context sentence, and
+3. neither side negates a word the other asserts. Negation scope is approximated
+   as one token before and three after the negation word, so "lost vault
+   passwords cannot be recovered" contradicts "support can recover lost vault
+   passwords", while an unrelated "with no connection" in the same sentence does not.
+
+Its limits are real and measured (see calibration below): it cannot follow
+paraphrase and it cannot tell who a sentence is about. For real use, plug in an
+LLM. `LLMJudge` needs only a `complete(prompt) -> str` function, so the package
+has no vendor dependency. Prompts ask for a JSON verdict; replies that cannot
+be parsed count as failures and are tallied, so a misbehaving judge lowers
+scores visibly instead of raising them silently. Identical prompts are cached.
+
+## 6. Calibrate the judge before trusting it
+
+An LLM-as-judge number is only as good as its agreement with careful humans.
+`ragtk calibrate` takes hand-labelled claims and reports accuracy, Cohen's
+kappa, how many of the judge's "unsupported" flags humans agree with, and how
+many truly unsupported claims it caught, plus a table of disagreements.
+
+On the 18 sample labels the heuristic judge agrees 61% of the time (kappa
+0.20). It catches invented numbers ("30 days") and flipped facts ("support can
+recover"), and misses paraphrases ("100 GB of space") and wrong-subject claims
+("Pro accounts include 2 gigabytes"). The sample labels were written to include
+those hard cases on purpose; the point is the workflow, not the number.
+
+## 7. Uncertainty on small eval sets
+
+Eval sets in practice are often 20 to 200 questions, so a 3-point change can be
+noise. Every mean has a 95% percentile bootstrap interval, and comparisons use
+a paired bootstrap over shared questions, with better/worse/same counts. The
+sample comparison shows the effect: with 10 questions, an nDCG@5 gain of +0.15
+still has an interval that crosses zero. Resampling is seeded, so reports are
+reproducible.
+
+## 8. A gate that is simple to reason about
+
+`ragtk compare --gate METRIC... --tolerance T` fails (exit 1) when a gated
+metric's mean drops by more than T. It deliberately gates on the mean rather
+than on significance, because with small sets a real regression is rarely
+"significant". Per-question regressions are listed even when the gate passes,
+as with q10 in the sample comparison.
+
+## 9. No dependencies
+
+Everything uses the Python standard library, which keeps installs trivial and
+the code easy to audit. pytest is the only development dependency.
+
+## Known limitations and next steps
+
+- Claim splitting is sentence-based; compound sentences count as one claim.
+- Answer relevance in the heuristic judge is word overlap with the question; an
+  answer that repeats the question scores well. Use an LLM judge for this metric.
+- No context-precision metric for unlabelled passages yet (an LLM judge could
+  grade each retrieved passage).
+- Next: per-tag trend tracking across many runs, an embedding-similarity judge
+  option, and an HTML report.

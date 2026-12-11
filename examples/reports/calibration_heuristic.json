@@ -1,0 +1,65 @@
+{
+  "judge": "heuristic",
+  "n": 18,
+  "accuracy": 0.6111111111111112,
+  "kappa": 0.20253164556962028,
+  "unsupported_precision": 0.5714285714285714,
+  "unsupported_recall": 0.5,
+  "confusion": {
+    "both_supported": 7,
+    "both_unsupported": 4,
+    "judge_too_lenient": 4,
+    "judge_too_strict": 3
+  },
+  "disagreements": [
+    {
+      "id": "c04",
+      "claim": "Your notes are deleted when the plan ends.",
+      "human_supported": false,
+      "judge_supported": true,
+      "reason": "supported by: 'Your notes stay available in read-only mode after the plan ends.'"
+    },
+    {
+      "id": "c05",
+      "claim": "After you cancel, your notes remain readable but cannot be edited.",
+      "human_supported": true,
+      "judge_supported": false,
+      "reason": "only 20% of claim terms in context; closest: 'To cancel a subscription, open Settings, choose Billing, and select Cancel plan.'"
+    },
+    {
+      "id": "c07",
+      "claim": "Sync keeps working while a device is offline.",
+      "human_supported": false,
+      "judge_supported": true,
+      "reason": "supported by: 'Sync pauses while a device is offline and resumes once it reconnects.'"
+    },
+    {
+      "id": "c14",
+      "claim": "Pro accounts can share up to 3 notebooks.",
+      "human_supported": false,
+      "judge_supported": true,
+      "reason": "supported by: 'Free accounts can share up to 3 notebooks.'"
+    },
+    {
+      "id": "c15",
+      "claim": "Pro accounts include 2 gigabytes of storage.",
+      "human_supported": false,
+      "judge_supported": true,
+      "reason": "supported by: 'Free accounts include 2 gigabytes of storage.'"
+    },
+    {
+      "id": "c16",
+      "claim": "Paid subscribers get 100 GB of space.",
+      "human_supported": true,
+      "judge_supported": false,
+      "reason": "only 20% of claim terms in context; closest: 'Pro accounts include 100 gigabytes.'"
+    },
+    {
+      "id": "c18",
+      "claim": "Owners are able to take away someone's access whenever they like.",
+      "human_supported": true,
+      "judge_supported": false,
+      "reason": "only 25% of claim terms in context; closest: 'Owners can revoke access at any time from the Share dialog.'"
+    }
+  ]
+}
